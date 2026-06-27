@@ -27,7 +27,7 @@ func GetDBPool() *Conn_PostgreSQL {
 	host := os.Getenv("DB_HOST")
 	port := os.Getenv("DB_PORT")
 	user := os.Getenv("DB_USER")
-	pass := os.Getenv("DB_PASS")
+	pass := os.Getenv("DB_PASSWORD")
 	dbName := os.Getenv("DB_NAME")
 
 	// Formato DSN de lib/pq para PostgreSQL
