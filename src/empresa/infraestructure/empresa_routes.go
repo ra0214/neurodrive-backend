@@ -35,6 +35,7 @@ func SetupRouter(repo domain.IEmpresa, r *gin.Engine) {
 
 	// Rutas públicas: autenticación (sin JWT)
 	auth := v1.Group("/auth")
+	auth.Use(middleware.AuthRateLimiter.LimitMiddleware()) // Límite estricto de seguridad para auth
 	{
 		// POST /api/v1/auth/register → 201 Created | 400 Bad Request | 500 Internal
 		auth.POST("/register", registerCtrl.Handle)
